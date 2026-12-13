@@ -19,6 +19,12 @@ Sample logins after seeding (password `Password123!`):
 
 By default the app will run on `localhost:3000`
 
+## API Documentation
+
+You can find the API Documantion on Postman:
+
+https://www.postman.com/jackcomputers-app-4301447/blue-team-ops?sideView=agentMode
+
 ## Roles
 
 | Action 
