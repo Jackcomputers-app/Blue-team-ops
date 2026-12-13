@@ -17,6 +17,8 @@ npm test                  # runs the test suite
 Sample logins after seeding (password `Password123!`):
 `captain@blueteam.local` (captain), `alex@blueteam.local` and `sam@blueteam.local` (members).
 
+By default the app will run on `localhost:3000`
+
 ## Roles
 
 | Action 
