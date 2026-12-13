@@ -19,16 +19,16 @@ Sample logins after seeding (password `Password123!`):
 
 ## Roles
 
-| Action | Member | Captain |
-|---|---|---|
-| View assets, vulnerabilities, incidents | ✅ | ✅ |
-| Create / edit / delete assets | ❌ | ✅ |
-| Log vulnerabilities and incidents | ✅ | ✅ |
-| Update a vulnerability | Only if assigned to them | Any |
-| Reassign a vulnerability | ❌ | ✅ |
+| Action 
+|---
+| View assets, vulnerabilities, incidents | 
+| Create / edit / delete assets | 
+| Log vulnerabilities and incidents | 
+| Update a vulnerability | Only if assigned to them |
+| Reassign a vulnerability 
 | Update an incident | Only if they reported it | Any |
-| Delete vulnerabilities / incidents | ❌ | ✅ |
-| Change a user's role | ❌ | ✅ |
+| Delete vulnerabilities / incidents |
+| Change a user's role |
 
 New accounts are always members. A captain promotes users with `PATCH /api/users/:id/role`.
 
