@@ -5,7 +5,7 @@ A REST API that helps a defensive ("blue") team track its work during cyber defe
 **Live API:** https://blue-team-ops-api.onrender.com (health check: `/api/health`)
 
 
-**Postman docs:** https://www.postman.com/jackcomputers-app-4301447/blue-team-ops (importable copy in [`postman/`](postman/Blue-Team-Ops.postman_collection.json))
+**Postman docs:** https://www.postman.com/jackcomputers-app-4301447/blue-team-ops
 
 ## Features
 
@@ -49,6 +49,8 @@ npm run seed              # resets the DB and loads sample users, assets, vulns,
 npm run dev               # or: npm start  -> http://localhost:3000
 npm test                  # runs the test suite (uses an in-memory DB)
 ```
+
+If you want to test Localy with Postgres instead of SQL lite you will need to uncommont. 
 
 Locally the app stores data in a SQLite file (`database.sqlite`). If you have a database file from an older version, run `npm run seed` again so the new `tokenVersion` column is created.
 
