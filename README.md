@@ -7,6 +7,8 @@ A REST API that helps a defensive ("blue") team track its work during cyber defe
 
 **Postman docs:** https://www.postman.com/jackcomputers-app-4301447/blue-team-ops/documentation/c2hn078/blue-team-ops-api
 
+**Readme Documation** Please read below for information on how the app works. 
+
 ## Features
 
 - **JWT authentication**: register, log in, see the current user, and log out (logout invalidates the token on the server).
