@@ -2,7 +2,7 @@
 
 A REST API that helps a defensive ("blue") team track its work during cyber defense competitions like the Palmetto Cyber Defense Competition. It keeps **assets** (the machines you defend), **vulnerabilities** (what's wrong with them), and **incidents** (attacks you've seen) in one place, with clear ownership of each task.
 
-**Live API:** `https://github.com/Jackcomputers-app/Blue-team-ops` (health check: `/api/health`)
+**Live API:** https://blue-team-ops-api.onrender.com (health check: `/api/health`)
 
 
 **Postman docs:** https://www.postman.com/jackcomputers-app-4301447/blue-team-ops (importable copy in [`postman/`](postman/Blue-Team-Ops.postman_collection.json))
