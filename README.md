@@ -2,7 +2,9 @@
 
 A REST API that helps a defensive ("blue") team track its work during cyber defense competitions like the Palmetto Cyber Defense Competition. It keeps **assets** (the machines you defend), **vulnerabilities** (what's wrong with them), and **incidents** (attacks you've seen) in one place, with clear ownership of each task.
 
-**Live API:** `https://<your-service>.onrender.com` (health check: `/api/health`)
+**Live API:** `https://github.com/Jackcomputers-app/Blue-team-ops` (health check: `/api/health`)
+
+
 **Postman docs:** https://www.postman.com/jackcomputers-app-4301447/blue-team-ops (importable copy in [`postman/`](postman/Blue-Team-Ops.postman_collection.json))
 
 ## Features
@@ -141,7 +143,17 @@ The repo includes a [`render.yaml`](render.yaml) Blueprint that creates the web 
    ```
    Warning if you run `npm run seed` this wipes the database first.
 
-Without the Blueprint you can create a **PostgreSQL** database and a **Web Service** by hand and set the same environment variables. Data lives in Postgres, so it is kept across deploys and restarts, unlike SQLite on Render.
+**Setting it up by hand instead of using the Blueprint:**
+
+1. **New → Postgres**: create a database in the same region you'll use for the web service. When it's ready, copy its **Internal Database URL**.
+2. **New → Web Service**: pick the repo. Build command `npm ci`, start command `npm start`.
+3. Under **Environment**, add:
+   - `DATABASE_URL`: the Internal Database URL from step 1
+   - `JWT_SECRET`: a long random string (e.g. from `openssl rand -hex 32`)
+   - `NODE_ENV`: `production`
+4. Deploy. The logs should end with `Blue Team Ops API running...`.
+
+If `DATABASE_URL` is missing, the app refuses to start in production and says so in the logs. Without it, the app would fall back to SQLite, which loses its data on every deploy and whose native module doesn't load on Render. Data in Postgres is kept across deploys and restarts.
 
 ## Authentication guide
 

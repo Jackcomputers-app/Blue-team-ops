@@ -7,6 +7,12 @@ const { Sequelize } = require('sequelize');
 //  - local dev:   a SQLite file (DB_STORAGE, default database.sqlite)
 let sequelize;
 
+// SQLite Will not work on a render host. So you will need to use PostgreSQL in production. If you are using Render, you can set up a free PostgreSQL database and add the DATABASE_URL to your environment variables.
+if (process.env.NODE_ENV === 'production' && !process.env.DATABASE_URL) {
+  console.error('DATABASE_URL is not set. In production this app needs a PostgreSQL database.');
+  process.exit(1);
+}
+
 const isTest = process.env.NODE_ENV === 'test';
 const postgresUrl = isTest ? process.env.TEST_DATABASE_URL : process.env.DATABASE_URL;
 
