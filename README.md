@@ -5,7 +5,7 @@ A REST API that helps a defensive ("blue") team track its work during cyber defe
 **Live API:** https://blue-team-ops-api.onrender.com (health check: `/api/health`)
 
 
-**Postman docs:** https://www.postman.com/jackcomputers-app-4301447/blue-team-ops
+**Postman docs:** https://www.postman.com/jackcomputers-app-4301447/blue-team-ops/documentation/c2hn078/blue-team-ops-api
 
 ## Features
 
