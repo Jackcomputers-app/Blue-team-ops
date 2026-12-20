@@ -1,6 +1,7 @@
+const { Op } = require('sequelize');
 const { Incident, Asset, User } = require('../models');
 const AppError = require('../utils/AppError');
-const { pick, findOr404 } = require('../utils/helpers');
+const { pick, requireId, findOr404, getPagination, paginated, contains } = require('../utils/helpers');
 
 const MEMBER_FIELDS = ['type', 'description', 'status', 'detectedAt'];
 const CAPTAIN_FIELDS = [...MEMBER_FIELDS, 'assetId'];
@@ -10,9 +11,15 @@ const includeRelated = [
   { model: User, as: 'reporter', attributes: ['id', 'name'] },
 ];
 
-// GET /api/incidents?status=open&assetId=1
+async function checkAsset(assetId) {
+  if (!(await Asset.findByPk(requireId(assetId, 'assetId')))) {
+    throw new AppError(400, 'assetId does not match an existing asset');
+  }
+}
+
+// GET /api/incidents?status=open&assetId=1&reportedBy=me&search=brute&page=1&limit=20
 async function list(req, res) {
-  const { status, assetId } = req.query;
+  const { status, assetId, reportedBy, search } = req.query;
   const where = {};
   if (status) {
     if (!Incident.STATUSES.includes(status)) {
@@ -20,10 +27,19 @@ async function list(req, res) {
     }
     where.status = status;
   }
-  if (assetId) where.assetId = assetId;
+  if (assetId) where.assetId = requireId(assetId, 'assetId');
+  if (reportedBy) where.reportedBy = reportedBy === 'me' ? req.user.id : requireId(reportedBy, 'reportedBy');
+  if (search) where[Op.or] = [{ type: contains(search) }, { description: contains(search) }];
 
-  const incidents = await Incident.findAll({ where, include: includeRelated, order: [['detectedAt', 'DESC']] });
-  res.json(incidents);
+  const pg = getPagination(req.query);
+  const result = await Incident.findAndCountAll({
+    where,
+    include: includeRelated,
+    order: [['detectedAt', 'DESC'], ['id', 'DESC']],
+    limit: pg.limit,
+    offset: pg.offset,
+  });
+  res.json(paginated(result, pg));
 }
 
 async function getOne(req, res) {
@@ -35,9 +51,7 @@ async function getOne(req, res) {
 async function create(req, res) {
   const data = pick(req.body, [...MEMBER_FIELDS, 'assetId']);
   if (data.assetId === undefined) throw new AppError(400, 'assetId is required');
-  if (!(await Asset.findByPk(data.assetId))) {
-    throw new AppError(400, 'assetId does not match an existing asset');
-  }
+  await checkAsset(data.assetId);
 
   const incident = await Incident.create({ ...data, reportedBy: req.user.id });
   res.status(201).json(incident);
@@ -53,9 +67,7 @@ async function update(req, res) {
   }
 
   const data = pick(req.body, isCaptain ? CAPTAIN_FIELDS : MEMBER_FIELDS);
-  if (data.assetId !== undefined && !(await Asset.findByPk(data.assetId))) {
-    throw new AppError(400, 'assetId does not match an existing asset');
-  }
+  if (data.assetId !== undefined) await checkAsset(data.assetId);
   await incident.update(data);
   res.json(incident);
 }

@@ -14,6 +14,7 @@ app.use('/api/users', require('./routes/userRoutes'));
 app.use('/api/assets', require('./routes/assetRoutes'));
 app.use('/api/vulnerabilities', require('./routes/vulnerabilityRoutes'));
 app.use('/api/incidents', require('./routes/incidentRoutes'));
+app.use('/api/stats', require('./routes/statsRoutes'));
 
 app.use(notFound);
 app.use(errorHandler);

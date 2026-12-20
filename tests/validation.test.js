@@ -67,10 +67,10 @@ describe('Filtering', () => {
     const filtered = await request(app)
       .get('/api/vulnerabilities?severity=critical&status=open')
       .set(auth(ctx.tokens.alice));
-    expect(filtered.body.map((v) => v.title)).toEqual(['crit open']);
+    expect(filtered.body.data.map((v) => v.title)).toEqual(['crit open']);
 
     const all = await request(app).get('/api/vulnerabilities').set(auth(ctx.tokens.alice));
-    expect(all.body.map((v) => v.severity)).toEqual(['critical', 'critical', 'high', 'low']);
+    expect(all.body.data.map((v) => v.severity)).toEqual(['critical', 'critical', 'high', 'low']);
   });
 
   test('GET /api/assets/:id/vulnerabilities returns only open items for that machine', async () => {

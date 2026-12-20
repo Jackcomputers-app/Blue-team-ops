@@ -21,6 +21,9 @@ const User = sequelize.define(
       defaultValue: 'member',
       validate: { isIn: { args: [ROLES], msg: `role must be one of: ${ROLES.join(', ')}` } },
     },
+    // Goes up by one on logout. Tokens carry the version they were issued with,
+    // so every older token stops working.
+    tokenVersion: { type: DataTypes.INTEGER, allowNull: false, defaultValue: 0 },
   },
   {
     // Never send the password hash back unless we ask for it on purpose.
@@ -43,6 +46,7 @@ User.prototype.checkPassword = function (plain) {
 User.prototype.toJSON = function () {
   const values = { ...this.get() };
   delete values.password;
+  delete values.tokenVersion;
   return values;
 };
 

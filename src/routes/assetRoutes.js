@@ -8,6 +8,7 @@ router.use(authenticate);
 router.get('/', asyncHandler(ctrl.list));
 router.get('/:id', asyncHandler(ctrl.getOne));
 router.get('/:id/vulnerabilities', asyncHandler(ctrl.openVulnerabilities));
+router.get('/:id/incidents', asyncHandler(ctrl.incidents));
 
 // Only captains manage the asset list.
 router.post('/', authorize('captain'), asyncHandler(ctrl.create));

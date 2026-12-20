@@ -19,8 +19,9 @@ async function authenticate(req, res, next) {
     }
 
     // Look the user up again so a deleted user or changed role takes effect right away.
+    // A token issued before the user's last logout is rejected.
     const user = await User.findByPk(payload.id);
-    if (!user) throw new AppError(401, 'Invalid or expired token');
+    if (!user || payload.tv !== user.tokenVersion) throw new AppError(401, 'Invalid or expired token');
 
     req.user = user;
     next();

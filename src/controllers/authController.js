@@ -3,7 +3,7 @@ const { User } = require('../models');
 const AppError = require('../utils/AppError');
 
 function signToken(user) {
-  return jwt.sign({ id: user.id, role: user.role }, process.env.JWT_SECRET, {
+  return jwt.sign({ id: user.id, role: user.role, tv: user.tokenVersion }, process.env.JWT_SECRET, {
     expiresIn: process.env.JWT_EXPIRES_IN || '12h',
   });
 }
@@ -42,4 +42,11 @@ async function me(req, res) {
   res.json({ user: req.user });
 }
 
-module.exports = { register, login, me, signToken };
+// POST /api/auth/logout
+// Bumps the user's token version, so this token (and any other the user holds) stops working.
+async function logout(req, res) {
+  await req.user.increment('tokenVersion');
+  res.json({ message: 'Logged out' });
+}
+
+module.exports = { register, login, me, logout, signToken };
